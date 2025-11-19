@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pesquisa de Satisfação - Tryvia</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background: linear-gradient(135deg, #1e3a8a, #3b82f6);
+      color: #333;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+    }
+
+    .card {
+      background: #fff;
+      border-radius: 1.5rem;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+      padding: 2rem;
+      width: 100%;
+      max-width: 420px;
+      text-align: center;
+      animation: fadeIn 0.6s ease-in-out;
+      transition: all 0.3s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(15px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .logo {
+      width: 150px;
+      margin: 0 auto 1rem;
+      display: block;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    .emoji-btn {
+      transition: all 0.25s ease-in-out;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      width: 70px;
+      height: 70px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .emoji-btn:hover {
+      transform: scale(1.1);
+    }
+
+    .label-emoji {
+      margin-top: 0.4rem;
+      font-size: 0.85rem;
+      font-weight: 500;
+      color: #555;
+    }
+
+    .icon-face {
+      width: 55px;
+      height: 55px;
+    }
+
+    #loading {
+      display: none;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="card form-container">
+    <img src="https://tryvia.com.br/cac/wp-content/uploads/2023/04/Logo-Tryvia-em-png-1536x190.png" alt="Tryvia" class="logo" />
+    <h1 class="text-2xl font-bold text-gray-800 mb-2">Queremos ouvir você 💬</h1>
+    <p class="text-gray-500 mb-5 leading-relaxed">Sua opinião nos ajuda a evoluir e oferecer experiências cada vez melhores.</p>
+
+    <div class="text-left mb-3">
+      <label for="nome" class="block text-gray-700 mb-1 font-medium">Seu nome</label>
+      <input id="nome" type="text" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Digite seu nome." />
+    </div>
+
+    <div class="text-left mb-5">
+      <label for="empresa" class="block text-gray-700 mb-1 font-medium">Empresa</label>
+      <input id="empresa" type="text" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Digite a sua Empresa." />
+    </div>
+
+    <p class="text-gray-600 font-medium mb-3 text-center">Como você avaliaria sua experiência com a Tryvia até agora?</p>
+
+    <div class="flex justify-around mt-3">
+      <!-- Insatisfeito -->
+      <div class="flex flex-col items-center">
+        <button onclick="sendResponse('Insatisfeito', this)" class="emoji-btn" title="Insatisfeito">
+          <svg class="icon-face" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" stroke="#ef4444" stroke-width="2" fill="#fee2e2" />
+            <circle cx="9" cy="10" r="1.5" fill="#ef4444" />
+            <circle cx="15" cy="10" r="1.5" fill="#ef4444" />
+            <path d="M8 16c2-2 6-2 8 0" stroke="#ef4444" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+        <span class="label-emoji text-red-500">Insatisfeito</span>
+      </div>
+
+      <!-- Neutro -->
+      <div class="flex flex-col items-center">
+        <button onclick="sendResponse('Neutro', this)" class="emoji-btn" title="Neutro">
+          <svg class="icon-face" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" stroke="#facc15" stroke-width="2" fill="#fef9c3" />
+            <circle cx="9" cy="10" r="1.5" fill="#facc15" />
+            <circle cx="15" cy="10" r="1.5" fill="#facc15" />
+            <path d="M8 15h8" stroke="#facc15" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+        <span class="label-emoji text-yellow-500">Neutro</span>
+      </div>
+
+      <!-- Satisfeito -->
+      <div class="flex flex-col items-center">
+        <button onclick="sendResponse('Satisfeito', this)" class="emoji-btn" title="Satisfeito">
+          <svg class="icon-face" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="10" stroke="#22c55e" stroke-width="2" fill="#dcfce7" />
+            <circle cx="9" cy="10" r="1.5" fill="#22c55e" />
+            <circle cx="15" cy="10" r="1.5" fill="#22c55e" />
+            <path d="M8 15c2 2 6 2 8 0" stroke="#22c55e" stroke-width="2" stroke-linecap="round" />
+          </svg>
+        </button>
+        <span class="label-emoji text-green-500">Satisfeito</span>
+      </div>
+    </div>
+
+    <div id="loading" class="mt-6">
+      <div class="animate-spin rounded-full h-10 w-10 border-t-4 border-blue-600 mx-auto"></div>
+      <p class="text-gray-600 mt-2">Enviando sua resposta...</p>
+    </div>
+  </div>
+
+  <script>
+    let enviado = false;
+
+    async function sendResponse(status, btn) {
+      if (enviado) return;
+      enviado = true;
+
+      const nome = document.getElementById("nome").value.trim();
+      const empresa = document.getElementById("empresa").value.trim();
+      const card = document.querySelector(".form-container");
+
+      if (!empresa || !nome) {
+        alert("Por favor, preencha seu nome e o nome da empresa antes de continuar.");
+        enviado = false;
+        return;
+      }
+
+      card.innerHTML = `
+        <div class="flex flex-col items-center justify-center h-64 bg-white rounded-2xl">
+          <div class="animate-spin rounded-full h-10 w-10 border-t-4 border-blue-600 mb-3"></div>
+          <p class="text-gray-600">Estamos registrando sua resposta...</p>
+        </div>
+      `;
+
+      try {
+        await fetch("https://script.google.com/macros/s/AKfycbwO7DHyaD0fr_OnT-z_x_lGp2hlOj2rWDOuFLcivuxBum7ho1f6GsEwuYtjsrmeyTezew/exec", {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ empresa, nome, status })
+        });
+
+        setTimeout(() => {
+          card.innerHTML = `
+            <div class="text-center p-4">
+              <img src='https://tryvia.com.br/cac/wp-content/uploads/2023/04/Logo-Tryvia-em-png-1536x190.png' class='logo' style='width:150px;margin-bottom:1rem'/>
+              <h2 class="text-2xl font-semibold mb-3" style="color:#1e3a8a;">💙 Obrigado por compartilhar sua opinião!</h2>
+              <p class="text-gray-500 leading-relaxed">Sua resposta nos ajuda a construir uma Tryvia cada vez melhor para você e sua empresa.</p>
+            </div>
+          `;
+        }, 700);
+      } catch (error) {
+        console.error("Erro ao enviar:", error);
+        alert("Ocorreu um erro ao enviar sua resposta. Tente novamente em alguns instantes.");
+        enviado = false;
+      }
+    }
+  </script>
+</body>
+</html>
